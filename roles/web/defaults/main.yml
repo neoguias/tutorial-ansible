@@ -1,0 +1,5 @@
+---
+web_site_title: Default site
+web_packages:
+  - nginx
+web_root: /var/www/html

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ web_site_title }}</title>
+</head>
+<body>
+  <h1>{{ web_site_title }}</h1>
+  <p>Served by <strong>{{ ansible_facts['hostname'] }}</strong>
+     ({{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}).</p>
+  <p>Inventory name: {{ inventory_hostname }}</p>
+</body>
+</html>

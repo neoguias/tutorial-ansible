@@ -1,0 +1,64 @@
+name: ansintro
+
+services:
+  keygen:
+    image: ansintro-control:latest
+    build: ./lab/control
+    container_name: ansintro-keygen
+    entrypoint: ["sh", "-c", "test -f /keys/id_ed25519 || ssh-keygen -q -t ed25519 -N '' -f /keys/id_ed25519 -C ansintro-lab"]
+    volumes:
+      - ansintro-keys:/keys
+    networks:
+      - ansintro-net
+
+  web1:
+    image: ansintro-node:latest
+    build: ./lab/node
+    container_name: ansintro-web1
+    hostname: web1
+    ports:
+      - "18181:80"
+    volumes:
+      - ansintro-keys:/keys:ro
+    depends_on:
+      keygen:
+        condition: service_completed_successfully
+    networks:
+      - ansintro-net
+
+  web2:
+    image: ansintro-node:latest
+    container_name: ansintro-web2
+    hostname: web2
+    ports:
+      - "18182:80"
+    volumes:
+      - ansintro-keys:/keys:ro
+    depends_on:
+      keygen:
+        condition: service_completed_successfully
+    networks:
+      - ansintro-net
+
+  control:
+    image: ansintro-control:latest
+    container_name: ansintro-control
+    init: true
+    working_dir: /project
+    command: sleep infinity
+    volumes:
+      - .:/project
+      - ansintro-keys:/keys:ro
+    depends_on:
+      - web1
+      - web2
+    networks:
+      - ansintro-net
+
+networks:
+  ansintro-net:
+    name: ansintro-net
+
+volumes:
+  ansintro-keys:
+    name: ansintro-keys

@@ -1,0 +1,16 @@
+# Private keys and vault passwords
+keys/
+*.pem
+*.key
+id_ed25519
+id_rsa
+.vault_pass
+*.vault_pass
+vault_pass*
+
+# Ansible and Python leftovers
+*.retry
+.ansible/
+__pycache__/
+.cache/
+.DS_Store

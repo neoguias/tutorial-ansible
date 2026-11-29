@@ -1,0 +1,38 @@
+---
+- name: Install nginx and publish a page
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install the web packages
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      loop: "{{ web_packages }}"
+      when: ansible_facts['os_family'] == 'Debian'
+      tags: packages
+
+    - name: Make sure nginx is running and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+      tags: packages
+
+    - name: Deploy the index page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload nginx
+      tags: content
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

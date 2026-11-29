@@ -1,0 +1,37 @@
+---
+- name: Install the web packages
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  loop: "{{ web_packages }}"
+  when: ansible_facts['os_family'] == 'Debian'
+  tags: packages
+
+- name: Make sure nginx is running and enabled
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+  tags: packages
+
+- name: Deploy the index page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+  tags: content
+
+- name: Store the application secret
+  ansible.builtin.copy:
+    content: "{{ app_secret }}\n"
+    dest: /etc/web-app.secret
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  tags: secrets

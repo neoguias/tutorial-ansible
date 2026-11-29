@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: Neoguias
+  description: Installs nginx and publishes a templated index page
+  license: MIT
+  min_ansible_version: "2.18"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - all
+  galaxy_tags:
+    - web
+    - nginx
+dependencies: []

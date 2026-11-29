@@ -1,0 +1,6 @@
+all:
+  children:
+    web:
+      hosts:
+        ansintro-web1:
+        ansintro-web2:

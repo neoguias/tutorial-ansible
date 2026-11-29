@@ -1,0 +1,5 @@
+web_site_title: Neoguias Ansible lab
+web_packages:
+  - nginx
+  - curl
+app_secret: "{{ vault_app_secret }}"
